@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Arts Studio</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        #ghost-guide {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        input[type="file"] {
+            margin: 20px 0;
+        }
+        img {
+            max-width: 90%;
+            margin-top: 20px;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5em; }
+            #ghost-guide { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Ghost Arts Studio</h1>
+    <div id="ghost-guide">👻 Hi! Upload your artwork to get started!</div>
+    <input type="file" id="upload" accept="image/*">
+    <div id="preview"></div>
+
+    <script>
+        const upload = document.getElementById('upload');
+        const preview = document.getElementById('preview');
+        const ghost = document.getElementById('ghost-guide');
+
+        upload.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Artwork">`;
+                    ghost.textContent = "👻 Nice! Keep creating!";
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
